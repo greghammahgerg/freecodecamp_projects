@@ -1,0 +1,40 @@
+** start of main.py **
+
+def dfs(matrix, node):
+    if not matrix:
+        return "Input a matrix"
+    if node < 0 or not isinstance(node, int):
+        return "Node should be an integer greater than zero and within the matrix."
+
+     
+    stack = []
+    visited = []
+    
+    stack.append(node)
+    visited.append(node)
+
+    while stack:
+        s = stack.pop()
+
+        for n in enumerate(matrix[s]):
+            if n[0] not in visited and n[1] == 1:
+                stack.append(n[0])
+                visited.append(n[0])
+    return visited
+
+
+
+
+
+print(dfs([[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]], 1))
+print(dfs([[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1], [0, 0, 1, 0]], 3))
+
+print(dfs([[0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 0]], 3))
+print(dfs([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]], 3))
+
+print(dfs([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]], 0))
+
+
+
+** end of main.py **
+

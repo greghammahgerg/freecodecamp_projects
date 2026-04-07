@@ -1,0 +1,44 @@
+** start of main.py **
+
+def hanoi_solver(num):
+         
+    rod_1 = list(range(num, 0, -1))
+    rod_2 = []
+    rod_3 = []
+
+    states = []
+
+    def move():
+        return f"{rod_1} {rod_2} {rod_3}"
+
+    states.append(move())
+
+    def move_discs(discs, source, aux, target):
+        if discs > 0:
+            move_discs(discs - 1, source, target, aux)
+
+            target.append(source.pop())
+            states.append(move())
+
+            move_discs(discs - 1, aux, source, target)
+
+    move_discs(num, rod_1, rod_2, rod_3)
+    return '\n'.join(states)
+
+
+
+#print(hanoi_solver(0))
+#print(hanoi_solver(1))
+
+print(hanoi_solver(2))
+#print(hanoi_solver(3))
+#print(hanoi_solver(4))
+#print(hanoi_solver(5))
+
+
+
+
+
+
+** end of main.py **
+

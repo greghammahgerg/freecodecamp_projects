@@ -1,0 +1,32 @@
+** start of main.py **
+
+distance_mi = 1
+is_raining = True
+has_bike = True
+has_car = True
+has_ride_share_app = True
+
+if distance_mi > 0 and distance_mi <= 1:
+    if is_raining:
+        print("False")
+    else: 
+        not is_raining 
+        print("True")
+    
+
+elif distance_mi >1 and distance_mi <= 6:
+    if is_raining: 
+        print("False")
+    elif not has_bike:
+        print("False")
+    else:
+        print("True")
+
+elif distance_mi > 6:
+    if not has_car and not has_ride_share_app:
+        print("False")
+    elif has_car or has_ride_share_app:
+        print("True")
+
+** end of main.py **
+

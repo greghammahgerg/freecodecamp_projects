@@ -1,0 +1,30 @@
+** start of main.py **
+
+def adjacency_list_to_matrix(adj_list={}):
+    size = len(adj_list)
+    matrix = [[0] * size for _ in range(size)]
+    
+
+    for i in adj_list:
+                
+        for j in adj_list[i]:
+            matrix[i][j] = 1
+
+    for row in matrix:
+        print(row)  
+    return matrix          
+
+
+
+test = {
+    0: [1, 2],
+    1: [2],
+    2: [0, 3],
+    3: [2]
+}
+
+
+print(adjacency_list_to_matrix(test))
+
+** end of main.py **
+

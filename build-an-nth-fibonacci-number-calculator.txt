@@ -1,0 +1,32 @@
+** start of main.py **
+
+def fibonacci(n):
+    sequence = [0, 1]
+    if n < 0:
+        return "n should be a positive integer"
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+
+    else:       
+        for _ in range(2, n+1):
+            
+            curr, prev = sequence[-1], sequence[-2]
+            new = curr + prev
+            sequence.append(new)
+
+        return sequence[n]
+
+
+print(fibonacci(0))
+print(fibonacci(1))
+print(fibonacci(2))
+print(fibonacci(3))
+print(fibonacci(5))
+print(fibonacci(10))
+print(fibonacci(15))
+
+
+** end of main.py **
+

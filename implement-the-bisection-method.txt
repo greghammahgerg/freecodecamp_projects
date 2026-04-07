@@ -1,0 +1,43 @@
+** start of main.py **
+
+def square_root_bisection(number, tolerance=1e-7, maximum=100):
+    
+    if number < 0:
+        raise ValueError("Square root of negative number is not defined in real numbers")
+    if number == 0:
+        print(f"The square root of 0 is 0")
+        return 0
+    if number == 1:
+        print(f"The square root of 1 is 1")   
+        return number 
+
+    
+    low = 0
+    hi = max(1, number)
+    root = None
+
+    for i in range(maximum):
+        mid = (low + hi) / 2 
+        sq_mid = mid**2
+        if abs(hi-low) < tolerance:
+            root = (mid)
+            break
+            
+        if sq_mid < number:
+            low = mid
+        else:
+            hi = mid
+    
+    if root is None:
+        print(f"Failed to converge within {maximum} iterations")
+        return None
+    else:
+        print(f"The square root of {number} is approximately {root}")
+        return root
+                
+
+print(square_root_bisection(0.001, 1e-7, 50))    
+
+
+** end of main.py **
+

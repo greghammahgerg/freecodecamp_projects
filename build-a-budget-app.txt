@@ -1,0 +1,121 @@
+** start of main.py **
+
+class Category:
+    def __init__(self, name):
+        self.name = name
+        self.ledger = []
+          
+    def deposit(self, amount, description=""):
+        transaction={"amount": amount, "description": description}
+        self.ledger.append(transaction)
+
+    def withdraw(self, amount, description=""):
+        transaction={"amount": -amount, "description": description}
+        if not self.check_funds(amount):
+                return(False)
+        self.ledger.append(transaction)
+        return(True)
+
+    def get_balance(self):
+        balance = 0
+        for entry in self.ledger:
+            balance += entry["amount"]
+        return(balance)
+
+    def transfer(self, amount, category):        
+        
+        if not self.check_funds(amount):    
+            return(False)
+        self.withdraw(amount, f"Transfer to {category.name}")
+        category.deposit(amount, f"Transfer from {self.name}")
+        return(True)
+
+    def check_funds(self, amount):
+        if amount > self.get_balance():
+            return(False)
+        return(True)
+
+
+    def __str__(self):       
+        
+        title = self.name.center(30, "*")
+        items = ""
+        for entry in self.ledger:
+            desc = entry["description"][:23].ljust(23)
+            amt = "{:.2f}".format(entry["amount"]).rjust(7)
+            items += f"{desc}{amt}\n"
+        total = f"Total: {self.get_balance():.2f}"
+        return title + "\n" + items + total
+
+
+
+
+
+
+def create_spend_chart(categories):
+
+    total_spend = 0
+    for category in categories:
+        for entry in category.ledger:
+            if entry["amount"] < 0:
+                total_spend += -entry["amount"]
+
+    percentages = []
+    for category in categories:
+        cat_total = 0
+        for entry in category.ledger:
+            if entry["amount"] < 0:
+                cat_total += -entry["amount"]
+
+        percent = int((cat_total / total_spend * 100) // 10) * 10
+        percentages.append(percent)
+
+    chart = "Percentage spent by category\n"
+
+    for i in range(100, -1, -10):
+        chart += str(i).rjust(3) + "| "
+        for p in percentages:
+            if p >= i:
+                chart += "o  "
+            else:
+                chart += "   "
+        chart += "\n"
+
+    chart += "    " + "-" * (len(categories) * 3 + 1) + "\n"
+
+    names = [c.name for c in categories]
+    max_len = max(len(name) for name in names)
+
+    for i in range(max_len):
+        chart += "     "
+        for name in names:
+            if i < len(name):
+                chart += name[i] + "  "
+            else:
+                chart += "   "
+        chart += "\n"
+
+    return chart.rstrip("\n")
+
+
+
+
+food = Category("food")
+clothing = Category("clothing")
+food.deposit(900, "food")  
+music = Category("music")
+music.deposit(300)
+print(music.get_balance())
+clothing.deposit(100, "clothing")
+#food.withdraw(45.67, "milk, cereal, eggs, bacon, bread")
+
+food.transfer(40, clothing)
+
+print(food.ledger)
+print(clothing)
+print(food)
+
+
+
+** end of main.py **
+

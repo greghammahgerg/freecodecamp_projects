@@ -1,0 +1,33 @@
+** start of main.py **
+
+def quick_sort(unsorted_list):
+    if unsorted_list == []:
+        return []
+    new_list = list(unsorted_list)
+    pivot = new_list.pop(0)
+    lower_list = []
+    middle_list = [pivot]
+    higher_list = []
+
+    
+
+    for i in new_list:
+        if i < pivot:
+            lower_list.append(i)
+        elif i > pivot:
+            higher_list.append(i)
+        else: 
+            middle_list.append(i)
+           
+    sorted_list = quick_sort(lower_list) + middle_list + quick_sort(higher_list)
+    return sorted_list
+
+print(quick_sort([]))
+print(quick_sort([20, 3, 14, 1, 5]))
+print(quick_sort([83, 4, 24, 2]))
+print(quick_sort([4, 42, 16, 23, 15, 8]))
+print(quick_sort([87, 11, 23, 18, 18, 23, 11, 56, 87, 56]))
+
+
+** end of main.py **
+

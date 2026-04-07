@@ -1,0 +1,64 @@
+** start of main.py **
+
+class HashTable:
+    
+
+    def __init__(self):
+        self.collection = {}
+
+    def hash(self, word=""):
+        key_num = 0
+        for w in word:
+            w = ord(w)
+            key_num += w
+        return key_num
+    
+    def add(self, key, value):
+        master_key = self.hash(key)
+        if master_key not in self.collection:
+            self.collection[master_key] = {}
+        self.collection[master_key][key] = value
+        
+    
+    def remove(self, key):
+        d_key = self.hash(key)
+        if d_key in self.collection and key in self.collection[d_key]:
+            del self.collection[d_key][key]
+            
+    
+    def lookup(self, key):
+        l_key = self.hash(key)
+        if l_key in self.collection:    
+            if key in self.collection[l_key]: 
+                return self.collection[l_key][key]
+        return None
+
+
+
+hh = HashTable()
+#hh.add('fcc', 'hghg')
+#print(hh.lookup('cfc'))
+    #index 424
+#HashTable().add('dear', 'friend')
+#HashTable().add('read', 'book')
+    #adds both to index 412 as a nested dictionary
+
+#HashTable().remove('gffff')
+#HashTable().lookup('golf')
+    #None
+hh.add('golf', 'sport')
+print(hh.lookup('golf'))
+#HasthTable().lookup('cfc')
+    #None
+#HasthTable().add('rose', 'flower')
+    #print(collection)
+    #{ 441: {'rose': 'flower'}}
+
+#HashTable().add('fcc')
+    #print(collection)
+    #{ 300: { 'fcc': 'coding', 'cfc': 'chemical' }}
+
+
+
+** end of main.py **
+
